@@ -25,7 +25,11 @@ describe("Router Security", () => {
   });
 
   it("denies analytics access to unauthenticated callers", async () => {
-    await expect(caller.analytics.getReport({ range: "7d" })).rejects.toThrow();
+    await expect(caller.analytics.getReport({ range: "7d" })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+  });
+
+  it("denies MCP server listing to unauthenticated callers", async () => {
+    await expect(caller.mcp.getAllServers()).rejects.toMatchObject({ code: "UNAUTHORIZED" });
   });
 
   it("denies OAuth authorization initiation to unauthenticated callers", async () => {
