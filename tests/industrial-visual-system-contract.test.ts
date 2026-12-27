@@ -34,6 +34,7 @@ describe('industrial MCP core visual system', () => {
 
     expect(landing).toContain('property="og:image"');
     expect(landing).toContain('name="twitter:card"');
+    expect(landing).toContain('name="twitter:image"');
     expect(landing).toContain('summary_large_image');
     expect(landing).toContain('mcp-hub-command-bunker.jpg');
   });
